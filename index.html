@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হাটথুবা আদর্শ বিদ্যাপীঠ (H.S.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #f8f7f4;
+      --light: #f0ece4;
+      --border: #e4dfd6;
+      --text-muted: #9e9890;
+      --text-mid: #6b6560;
+      --text-dark: #2a2520;
+      --accent: #1a5c3a;
+      --accent-light: #e8f3ed;
+      --accent-mid: #2d7a50;
+      --gold: #c8952a;
+      --gold-light: #fdf6e8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .nav-logo-emblem {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: white !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      font-size: 0.82rem !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent-mid) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--text-dark);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 68px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+    }
+    .hero-left {
+      padding: 5rem 3rem 5rem 6rem;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+    }
+    .hero-title {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+    .hero-title-en {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 1.5vw, 1.3rem);
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-bottom: 2.5rem;
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; align-items: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.25s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent-mid); transform: translateY(-1px); }
+    .btn-secondary {
+      color: var(--text-mid);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--accent); }
+    .btn-secondary::after { content: '→'; transition: transform 0.2s; }
+    .btn-secondary:hover::after { transform: translateX(3px); }
+
+    .hero-right {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-image-wrap {
+      width: 100%; height: 100%;
+      background: var(--off-white);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--light) 0%, var(--border) 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.75rem;
+      color: var(--text-muted);
+    }
+    .img-placeholder svg { opacity: 0.4; }
+    .img-placeholder-label {
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero-overlay-card {
+      position: absolute; bottom: 2.5rem; left: -1.5rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      min-width: 180px;
+    }
+    .hero-overlay-card-label { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .hero-overlay-card-value { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+
+    /* ── MARQUEE ── */
+    .marquee-strip {
+      background: var(--accent);
+      padding: 0.75rem 0;
+      overflow: hidden;
+    }
+    .marquee-inner {
+      display: flex; gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-inner:hover { animation-play-state: paused; }
+    .marquee-item {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-item::after { content: '·'; opacity: 0.4; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 6rem 0; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-label::before { content: ''; width: 20px; height: 2px; background: var(--accent); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 0.98rem;
+      color: var(--text-mid);
+      max-width: 520px;
+      line-height: 1.8;
+    }
+    .divider { width: 48px; height: 3px; background: var(--gold); border-radius: 2px; margin: 1.2rem 0; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-image {
+      aspect-ratio: 4/3;
+      border-radius: 20px; overflow: hidden;
+      position: relative;
+    }
+    .about-image .img-placeholder { border-radius: 20px; }
+    .about-badge {
+      position: absolute; bottom: 1.5rem; right: 1.5rem;
+      background: white;
+      border-radius: 12px;
+      padding: 0.8rem 1.2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .about-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1;
+    }
+    .about-badge-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .about-facts { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .about-fact {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem;
+      background: var(--off-white);
+      border-radius: 12px;
+    }
+    .about-fact-icon {
+      width: 36px; height: 36px; background: var(--accent-light);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .about-fact-title { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); }
+    .about-fact-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ── FACILITIES ── */
+    .facilities { background: var(--off-white); }
+    .facilities-header { text-align: center; margin-bottom: 3.5rem; }
+    .facilities-header .section-label { justify-content: center; }
+    .facilities-header .section-label::before { display: none; }
+    .facilities-header .divider { margin: 1rem auto; }
+    .facilities-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .facility-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+    }
+    .facility-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.07); }
+    .facility-icon {
+      width: 48px; height: 48px;
+      background: var(--accent-light);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .facility-title {
+      font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.4rem;
+    }
+    .facility-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── ENROLMENT ── */
+    .enrolment { background: var(--white); }
+    .enrolment-inner {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;
+    }
+    .table-wrap {
+      background: var(--off-white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: var(--accent); }
+    thead th {
+      padding: 0.85rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 0.04em;
+      text-align: left;
+    }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; background: var(--accent-light); }
+    tbody td {
+      padding: 0.75rem 1.2rem;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+    }
+    tbody tr:last-child td { font-weight: 700; color: var(--accent); }
+    tbody tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+
+    .enrolment-summary { display: flex; flex-direction: column; gap: 1.5rem; }
+    .summary-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+    }
+    .summary-card-top {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem;
+    }
+    .summary-card-title { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+    .summary-card-badge {
+      font-size: 0.72rem; font-weight: 600;
+      background: var(--accent-light); color: var(--accent);
+      padding: 0.25rem 0.6rem; border-radius: 100px;
+    }
+    .bar-wrap { display: flex; flex-direction: column; gap: 0.6rem; }
+    .bar-row { display: flex; align-items: center; gap: 0.75rem; }
+    .bar-label { font-size: 0.78rem; color: var(--text-muted); width: 80px; flex-shrink: 0; }
+    .bar-track {
+      flex: 1; height: 6px; background: var(--light); border-radius: 100px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 100px; transition: width 1s ease; }
+    .bar-fill.gold { background: var(--gold); }
+    .bar-num { font-size: 0.78rem; font-weight: 600; color: var(--text-dark); width: 30px; text-align: right; }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--off-white); }
+    .gallery-header { margin-bottom: 2.5rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 240px 240px;
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: 14px; overflow: hidden;
+    }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item .img-placeholder { height: 100%; }
+
+    /* ── NOTICE ── */
+    .notice { background: var(--white); }
+    .notice-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+    .notice-list { display: flex; flex-direction: column; }
+    .notice-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .notice-item:hover .notice-item-title { color: var(--accent); }
+    .notice-date {
+      background: var(--accent-light);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      text-align: center;
+      flex-shrink: 0;
+      min-width: 52px;
+    }
+    .notice-date-day { font-size: 1.3rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .notice-date-month { font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .notice-item-tag {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem; border-radius: 4px;
+      background: var(--gold-light); color: var(--gold);
+      display: inline-block; margin-bottom: 0.3rem;
+    }
+    .notice-item-title { font-size: 0.92rem; font-weight: 600; color: var(--text-dark); line-height: 1.4; }
+    .notice-item-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    .notice-aside {
+      background: var(--accent);
+      border-radius: 20px;
+      padding: 2rem;
+      color: white;
+    }
+    .notice-aside-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .notice-aside-sub { font-size: 0.82rem; opacity: 0.75; margin-bottom: 1.5rem; line-height: 1.6; }
+    .notice-aside-stat {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .notice-aside-stat-label { font-size: 0.82rem; opacity: 0.8; }
+    .notice-aside-stat-value { font-size: 1.2rem; font-weight: 700; }
+    .notice-aside-contact { margin-top: 1.5rem; font-size: 0.82rem; opacity: 0.75; }
+    .notice-aside-contact strong { display: block; color: white; margin-bottom: 0.25rem; font-size: 0.88rem; opacity: 1; }
+
+    /* ── MAP SECTION ── */
+    .location-section { background: var(--off-white); padding: 5rem 0; }
+    .location-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    .map-wrap {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+      height: 300px;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+    .location-detail { display: flex; flex-direction: column; gap: 1.5rem; }
+    .loc-row { display: flex; gap: 1rem; align-items: flex-start; }
+    .loc-icon {
+      width: 40px; height: 40px;
+      background: var(--accent-light);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .loc-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+    .loc-value { font-size: 0.92rem; color: var(--text-dark); font-weight: 500; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      color: white;
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 2rem;
+    }
+    .footer-brand-name {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .footer-brand-sub { font-size: 0.82rem; opacity: 0.5; margin-bottom: 1rem; }
+    .footer-brand-desc { font-size: 0.85rem; opacity: 0.6; line-height: 1.8; max-width: 280px; }
+    .footer-col-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.45; margin-bottom: 1rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { font-size: 0.87rem; opacity: 0.7; text-decoration: none; color: white; transition: opacity 0.2s; }
+    .footer-links a:hover { opacity: 1; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 0.78rem; opacity: 0.4; }
+    .udise { font-size: 0.78rem; opacity: 0.4; }
+    .udise span { opacity: 0.7; font-weight: 600; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 3rem 2rem; }
+      .hero-right { height: 55vw; min-height: 260px; }
+      .hero-overlay-card { display: none; }
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 68px; left: 0; right: 0; background: white; padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); gap: 1.25rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+      .enrolment-inner { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: span 1; }
+      .notice-inner { grid-template-columns: 1fr; }
+      .location-inner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .hero-stats { gap: 1.5rem; }
+      section { padding: 4rem 0; }
+    }
+
+    @media (max-width: 550px) {
+      .facilities-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-emblem">হা</div>
+      <div class="nav-logo-text">
+        হাটথুবা আদর্শ বিদ্যাপীঠ
+        <span>Hatthuba Adarsha Vidyapith (H.S.)</span>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">আমাদের সম্পর্কে</a></li>
+      <li><a href="#facilities">সুবিধাসমূহ</a></li>
+      <li><a href="#enrolment">ভর্তি তথ্য</a></li>
+      <li><a href="#gallery">গ্যালারি</a></li>
+      <li><a href="#notice">নোটিশ</a></li>
+      <li><a href="#location" class="nav-cta">যোগাযোগ</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="hero-tag">প্রতিষ্ঠিত ১৯৫১</div>
+      <h1 class="hero-title">হাটথুবা আদর্শ বিদ্যাপীঠ</h1>
+      <p class="hero-title-en">Hatthuba Adarsha Vidyapith (H.S.)</p>
+      <p class="hero-desc">
+        হাবড়া পৌরসভা, উত্তর ২৪ পরগনার একটি অগ্রণী বাংলা মাধ্যম বিদ্যালয়।
+        ৭ দশকেরও বেশি সময় ধরে জ্ঞান ও মূল্যবোধের আলো ছড়িয়ে আসছে।
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">১৪০৭</div>
+          <div class="hero-stat-label">মোট শিক্ষার্থী</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">৩০</div>
+          <div class="hero-stat-label">শিক্ষক-শিক্ষিকা</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">৭৩+</div>
+          <div class="hero-stat-label">বছরের যাত্রা</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#about" class="btn-primary">আরও জানুন</a>
+        <a href="#notice" class="btn-secondary">নোটিশ বোর্ড</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-wrap">
+        <div class="img-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span class="img-placeholder-label">বিদ্যালয়ের ছবি</span>
+        </div>
+      </div>
+      <div class="hero-overlay-card">
+        <div class="hero-overlay-card-label">UDISE কোড</div>
+        <div class="hero-overlay-card-value">19112400201</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-inner" id="marqueeInner">
+      <span class="marquee-item">শ্রেণী ৫ থেকে ১২</span>
+      <span class="marquee-item">সহশিক্ষা বিদ্যালয়</span>
+      <span class="marquee-item">সরকার অনুমোদিত</span>
+      <span class="marquee-item">গ্রন্থাগার সুবিধা</span>
+      <span class="marquee-item">ডিজিবোর্ড সজ্জিত</span>
+      <span class="marquee-item">পাকা সীমানা প্রাচীর</span>
+      <span class="marquee-item">পানীয় জলের সুবিধা</span>
+      <span class="marquee-item">রিডিং কর্নার</span>
+      <span class="marquee-item">শ্রেণী ৫ থেকে ১২</span>
+      <span class="marquee-item">সহশিক্ষা বিদ্যালয়</span>
+      <span class="marquee-item">সরকার অনুমোদিত</span>
+      <span class="marquee-item">গ্রন্থাগার সুবিধা</span>
+      <span class="marquee-item">ডিজিবোর্ড সজ্জিত</span>
+      <span class="marquee-item">পাকা সীমানা প্রাচীর</span>
+      <span class="marquee-item">পানীয় জলের সুবিধা</span>
+      <span class="marquee-item">রিডিং কর্নার</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image fade-up">
+          <div class="img-placeholder" style="min-height:320px;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span class="img-placeholder-label">বিদ্যালয় ভবনের ছবি</span>
+          </div>
+          <div class="about-badge">
+            <div class="about-badge-num">১৯৫১</div>
+            <div class="about-badge-label">প্রতিষ্ঠার বছর</div>
+          </div>
+        </div>
+        <div class="fade-up">
+          <div class="section-label">আমাদের পরিচয়</div>
+          <h2 class="section-title">শিক্ষার আলোয় আলোকিত<br/>সাত দশকের অঙ্গীকার</h2>
+          <div class="divider"></div>
+          <p class="section-sub">
+            হাটথুবা আদর্শ বিদ্যাপীঠ (H.S.) ১৯৫১ সালে প্রতিষ্ঠিত একটি সরকার অনুমোদিত, সহশিক্ষামূলক বিদ্যালয়। উত্তর ২৪ পরগনা জেলার হাবড়া পৌরসভার অন্তর্গত এই বিদ্যালয়ে পঞ্চম থেকে দ্বাদশ শ্রেণি পর্যন্ত পাঠদান করা হয়।
+          </p>
+          <div class="about-facts">
+            <div class="about-fact">
+              <div class="about-fact-icon">🏫</div>
+              <div>
+                <div class="about-fact-title">বিদ্যালয়ের ধরন</div>
+                <div class="about-fact-desc">সহশিক্ষামূলক উচ্চ মাধ্যমিক বিদ্যালয় — শ্রেণী V থেকে XII পর্যন্ত</div>
+              </div>
+            </div>
+            <div class="about-fact">
+              <div class="about-fact-icon">🏛️</div>
+              <div>
+                <div class="about-fact-title">পরিচালনা ও স্বীকৃতি</div>
+                <div class="about-fact-desc">রাজ্য সরকার প্রযোজিত এবং শিক্ষা বিভাগ, ভারত সরকার দ্বারা অনুমোদিত</div>
+              </div>
+            </div>
+            <div class="about-fact">
+              <div class="about-fact-icon">📐</div>
+              <div>
+                <div class="about-fact-title">পরিকাঠামো</div>
+                <div class="about-fact-desc">২৭টি শ্রেণিকক্ষ, ৮টি অন্যান্য কক্ষ এবং সরকারি ভবন</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITIES -->
+  <section class="facilities" id="facilities">
+    <div class="container">
+      <div class="facilities-header fade-up">
+        <div class="section-label">সুবিধাসমূহ</div>
+        <h2 class="section-title">সমৃদ্ধ পরিকাঠামো</h2>
+        <div class="divider"></div>
+        <p class="section-sub">আমাদের বিদ্যালয়ে শিক্ষার্থীদের সর্বাঙ্গীণ বিকাশের জন্য রয়েছে আধুনিক সুযোগ-সুবিধা।</p>
+      </div>
+      <div class="facilities-grid">
+        <div class="facility-card fade-up">
+          <div class="facility-icon">📚</div>
+          <div class="facility-title">গ্রন্থাগার</div>
+          <div class="facility-desc">সমৃদ্ধ পাঠাগার ও রিডিং কর্নার সহ শিক্ষার্থীদের জ্ঞান অর্জনের সুযোগ।</div>
+        </div>
+        <div class="facility-card fade-up">
+          <div class="facility-icon">🖥️</div>
+          <div class="facility-title">কম্পিউটার ল্যাব</div>
+          <div class="facility-desc">৩টি কার্যকরী ডেস্কটপ কম্পিউটার এবং ডিজিটাল বোর্ড সজ্জিত শ্রেণিকক্ষ।</div>
+        </div>
+        <div class="facility-card fade-up">
+          <div class="facility-icon">💧</div>
+          <div class="facility-title">পানীয় জল</div>
+          <div class="facility-desc">শুদ্ধ পানীয় জলের ব্যবস্থা এবং স্বাস্থ্যসম্মত হাত ধোয়ার সুবিধা।</div>
+        </div>
+        <div class="facility-card fade-up">
+          <div class="facility-icon">🏢</div>
+          <div class="facility-title">সরকারি ভবন</div>
+          <div class="facility-desc">পাকা সীমানা প্রাচীর বেষ্টিত মজবুত সরকারি ভবনে পাঠদান।</div>
+        </div>
+        <div class="facility-card fade-up">
+          <div class="facility-icon">🚻</div>
+          <div class="facility-title">শৌচাগার সুবিধা</div>
+          <div class="facility-desc">ছাত্র ও ছাত্রীদের জন্য আলাদা শৌচাগারের ব্যবস্থা রয়েছে।</div>
+        </div>
+        <div class="facility-card fade-up">
+          <div class="facility-icon">📺</div>
+          <div class="facility-title">ডিজিবোর্ড</div>
+          <div class="facility-desc">আধুনিক ডিজিটাল বোর্ডের মাধ্যমে প্রযুক্তি-নির্ভর পাঠদানের সুবিধা।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENROLMENT -->
+  <section class="enrolment" id="enrolment">
+    <div class="container">
+      <div class="enrolment-inner">
+        <div class="fade-up">
+          <div class="section-label">শিক্ষার্থী তথ্য</div>
+          <h2 class="section-title">শ্রেণিভিত্তিক<br/>ভর্তির তথ্য</h2>
+          <div class="divider"></div>
+          <p class="section-sub" style="margin-bottom:2rem;">বর্তমান শিক্ষাবর্ষে মোট ১,৪০৭ জন শিক্ষার্থী অধ্যয়নরত। ৩০ জন অভিজ্ঞ শিক্ষক-শিক্ষিকা পাঠদান করছেন।</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>শ্রেণি</th><th>শিক্ষার্থী সংখ্যা</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>পঞ্চম (V)</td><td>১৭৮</td></tr>
+                <tr><td>ষষ্ঠ (VI)</td><td>৫১</td></tr>
+                <tr><td>সপ্তম (VII)</td><td>১৫৩</td></tr>
+                <tr><td>অষ্টম (VIII)</td><td>১৫৭</td></tr>
+                <tr><td>নবম (IX)</td><td>১৯৬</td></tr>
+                <tr><td>দশম (X)</td><td>১৯১</td></tr>
+                <tr><td>একাদশ (XI)</td><td>২৫৫</td></tr>
+                <tr><td>দ্বাদশ (XII)</td><td>২২৬</td></tr>
+                <tr><td><strong>সর্বমোট</strong></td><td><strong>১,৪০৭</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="enrolment-summary fade-up">
+          <div class="summary-card">
+            <div class="summary-card-top">
+              <div class="summary-card-title">উচ্চ মাধ্যমিক বিভাগ (XI–XII)</div>
+              <div class="summary-card-badge">সর্বোচ্চ</div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-row">
+                <div class="bar-label">একাদশ</div>
+                <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                <div class="bar-num">২৫৫</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">দ্বাদশ</div>
+                <div class="bar-track"><div class="bar-fill" data-width="89"></div></div>
+                <div class="bar-num">২২৬</div>
+              </div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-card-top">
+              <div class="summary-card-title">মাধ্যমিক বিভাগ (IX–X)</div>
+              <div class="summary-card-badge">মাধ্যমিক</div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-row">
+                <div class="bar-label">নবম</div>
+                <div class="bar-track"><div class="bar-fill gold" data-width="77"></div></div>
+                <div class="bar-num">১৯৬</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">দশম</div>
+                <div class="bar-track"><div class="bar-fill gold" data-width="75"></div></div>
+                <div class="bar-num">১৯১</div>
+              </div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-card-top">
+              <div class="summary-card-title">মোট শিক্ষক</div>
+              <div class="summary-card-badge">কর্মরত</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <div style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--accent);line-height:1;">৩০</div>
+              <div style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;">অভিজ্ঞ শিক্ষক-শিক্ষিকা<br/>পাঠদানে নিয়োজিত</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="gallery-header fade-up">
+        <div class="section-label">ফটো গ্যালারি</div>
+        <h2 class="section-title">আমাদের বিদ্যালয়ের মুহূর্তগুলি</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up">
+          <div class="img-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span class="img-placeholder-label">প্রধান ভবন</span>
+          </div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="img-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span class="img-placeholder-label">শ্রেণিকক্ষ</span>
+          </div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="img-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span class="img-placeholder-label">গ্রন্থাগার</span>
+          </div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="img-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span class="img-placeholder-label">অনুষ্ঠান</span>
+          </div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="img-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span class="img-placeholder-label">খেলার মাঠ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICE -->
+  <section class="notice" id="notice">
+    <div class="container">
+      <div class="notice-inner">
+        <div class="fade-up">
+          <div class="section-label">নোটিশ বোর্ড</div>
+          <h2 class="section-title">সাম্প্রতিক<br/>বিজ্ঞপ্তি</h2>
+          <div class="divider"></div>
+          <div class="notice-list">
+            <div class="notice-item">
+              <div class="notice-date">
+                <div class="notice-date-day">১৫</div>
+                <div class="notice-date-month">জুন</div>
+              </div>
+              <div>
+                <div class="notice-item-tag">পরীক্ষা</div>
+                <div class="notice-item-title">প্রথম সাময়িক পরীক্ষার সময়সূচি প্রকাশিত</div>
+                <div class="notice-item-sub">সকল শ্রেণির জন্য পরীক্ষার রুটিন প্রকাশ করা হয়েছে।</div>
+              </div>
+            </div>
+            <div class="notice-item">
+              <div class="notice-date">
+                <div class="notice-date-day">১০</div>
+                <div class="notice-date-month">জুন</div>
+              </div>
+              <div>
+                <div class="notice-item-tag">ভর্তি</div>
+                <div class="notice-item-title">একাদশ শ্রেণিতে ভর্তি বিজ্ঞপ্তি ২০২৫-২৬</div>
+                <div class="notice-item-sub">আসন সংখ্যা সীমিত, আবেদনের শেষ তারিখ শীঘ্রই জানানো হবে।</div>
+              </div>
+            </div>
+            <div class="notice-item">
+              <div class="notice-date">
+                <div class="notice-date-day">০৫</div>
+                <div class="notice-date-month">জুন</div>
+              </div>
+              <div>
+                <div class="notice-item-tag">অনুষ্ঠান</div>
+                <div class="notice-item-title">বার্ষিক ক্রীড়া প্রতিযোগিতার ফলাফল প্রকাশ</div>
+                <div class="notice-item-sub">এই বছরের ক্রীড়া উৎসবে বিজয়ীদের পুরস্কার বিতরণ।</div>
+              </div>
+            </div>
+            <div class="notice-item">
+              <div class="notice-date">
+                <div class="notice-date-day">২৮</div>
+                <div class="notice-date-month">মে</div>
+              </div>
+              <div>
+                <div class="notice-item-tag">ছুটি</div>
+                <div class="notice-item-title">গ্রীষ্মকালীন ছুটির পর বিদ্যালয় পুনরায় চালু</div>
+                <div class="notice-item-sub">নির্ধারিত তারিখে সকল শিক্ষার্থীকে উপস্থিত থাকতে বলা হচ্ছে।</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notice-aside fade-up">
+          <div class="notice-aside-title">বিদ্যালয়ের সংক্ষিপ্ত পরিচিতি</div>
+          <div class="notice-aside-sub">হাটথুবা আদর্শ বিদ্যাপীঠ — শিক্ষা, সংস্কৃতি ও মূল্যবোধের মিলনস্থল।</div>
+          <div class="notice-aside-stat">
+            <span class="notice-aside-stat-label">মোট শিক্ষার্থী</span>
+            <span class="notice-aside-stat-value">১,৪০৭</span>
+          </div>
+          <div class="notice-aside-stat">
+            <span class="notice-aside-stat-label">মোট শিক্ষক</span>
+            <span class="notice-aside-stat-value">৩০</span>
+          </div>
+          <div class="notice-aside-stat">
+            <span class="notice-aside-stat-label">মোট শ্রেণিকক্ষ</span>
+            <span class="notice-aside-stat-value">২৭টি</span>
+          </div>
+          <div class="notice-aside-stat">
+            <span class="notice-aside-stat-label">UDISE কোড</span>
+            <span class="notice-aside-stat-value" style="font-size:0.95rem;">19112400201</span>
+          </div>
+          <div class="notice-aside-contact">
+            <strong>ঠিকানা</strong>
+            ওয়ার্ড নং-২, হাবড়া পৌরসভা<br/>
+            উত্তর ২৪ পরগনা, পশ্চিমবঙ্গ<br/>
+            পিন: ৭৪৩২৬৯
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location-section" id="location">
+    <div class="container">
+      <div class="location-inner">
+        <div class="fade-up">
+          <div class="section-label">অবস্থান</div>
+          <h2 class="section-title">কিভাবে আসবেন</h2>
+          <div class="divider"></div>
+          <div class="location-detail">
+            <div class="loc-row">
+              <div class="loc-icon">📍</div>
+              <div>
+                <div class="loc-label">ঠিকানা</div>
+                <div class="loc-value">হাটথুবা আদর্শ বিদ্যাপীঠ (H.S.)<br/>ওয়ার্ড নং-২, হাবড়া পৌরসভা<br/>উত্তর ২৪ পরগনা, পশ্চিমবঙ্গ — ৭৪৩২৬৯</div>
+              </div>
+            </div>
+            <div class="loc-row">
+              <div class="loc-icon">🗺️</div>
+              <div>
+                <div class="loc-label">স্থানাঙ্ক</div>
+                <div class="loc-value">22.8561° N, 88.6681° E</div>
+              </div>
+            </div>
+            <div class="loc-row">
+              <div class="loc-icon">🏙️</div>
+              <div>
+                <div class="loc-label">এলাকা</div>
+                <div class="loc-value">নগর এলাকা (Urban) — হাবড়া পৌরসভার অন্তর্গত</div>
+              </div>
+            </div>
+            <div style="margin-top:0.5rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=22.8561300000847,88.6680999999366" target="_blank" class="btn-primary" style="display:inline-block;">
+                Google Maps-এ দেখুন
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="map-wrap fade-up">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.7!2d88.668!3d22.856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDUxJzIyLjEiTiA4OMKwNDAnMDUuMiJF!5e0!3m2!1sbn!2sin!4v1680000000000"
+            allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">হাটথুবা আদর্শ বিদ্যাপীঠ (H.S.)</div>
+          <div class="footer-brand-sub">Hatthuba Adarsha Vidyapith</div>
+          <div class="footer-brand-desc">১৯৫১ সাল থেকে উত্তর ২৪ পরগনার হাবড়ায় শিক্ষার আলো ছড়িয়ে আসছে এই বিদ্যাপীঠ। সরকার অনুমোদিত বাংলা মাধ্যম বিদ্যালয়।</div>
+        </div>
+        <div>
+          <div class="footer-col-title">দ্রুত লিংক</div>
+          <ul class="footer-links">
+            <li><a href="#about">আমাদের সম্পর্কে</a></li>
+            <li><a href="#facilities">সুবিধাসমূহ</a></li>
+            <li><a href="#enrolment">ভর্তি তথ্য</a></li>
+            <li><a href="#gallery">গ্যালারি</a></li>
+            <li><a href="#notice">নোটিশ বোর্ড</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">তথ্য</div>
+          <ul class="footer-links">
+            <li><a href="#">UDISE: 19112400201</a></li>
+            <li><a href="#">প্রতিষ্ঠাকাল: ১৯৫১</a></li>
+            <li><a href="#">শ্রেণি: V – XII</a></li>
+            <li><a href="#">পিন: ৭৪৩২৬৯</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=22.8561300000847,88.6680999999366" target="_blank">মানচিত্রে দেখুন</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© ২০২৫ হাটথুবা আদর্শ বিদ্যাপীঠ (H.S.) — সকল স্বত্ব সংরক্ষিত</p>
+        <div class="udise">UDISE Code: <span>19112400201</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Bar animation
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+          });
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.summary-card').forEach(el => {
+      el.querySelectorAll('.bar-fill').forEach(b => b.style.width = '0');
+      barObserver.observe(el);
+    });
+  </script>
+</body>
+</html>
